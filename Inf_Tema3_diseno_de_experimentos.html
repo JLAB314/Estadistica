@@ -103,14 +103,14 @@
 <!-- ===== TAB 1 ===== -->
 <section class="panel active" id="p1">
   <h2>Correlación, causalidad y control experimental</h2>
-  <p class="lead">Un <b>modelo</b> es una representación simplificada de la realidad. Al modelar, la primera regla: que dos variables se muevan juntas (<b>correlación</b>) no implica que una cause a la otra (<b>causalidad</b>). Para establecer causalidad hace falta un <b>experimento</b>: manipular la variable independiente (VI, la causa) y medir la dependiente (VD, el efecto) en condiciones controladas.</p>
+  <p class="lead">Un <b>modelo</b> es una representación simplificada de la realidad. Al modelar, la primera regla: que dos variables se muevan juntas (<b>correlación</b>) no implica que una cause a la otra (<b>causalidad</b>). Un <b>experimento bien diseñado</b> permite establecer relaciones causales con mayor confianza: manipulamos la variable independiente (VI, la potencial causa) y medimos la dependiente (VD) en condiciones controladas.</p>
   <div class="grid side">
     <div class="card">
       <button class="b accent" id="spBtn" style="width:100%">Generar otra pareja absurda</button>
       <div class="stat" style="margin-top:12px">
         <div class="box"><div class="n mono" id="spR" style="color:var(--orange)">—</div><div class="l">correlación r</div></div>
       </div>
-      <div class="note t" style="margin-top:12px">Si dos series comparten una <b>tendencia</b> (el tiempo, el calor, la riqueza…), su r será altísimo sin ninguna relación causal. Otras trampas: la <b>causalidad inversa</b> (ser alto te lleva al baloncesto, no al revés) y las <b>terceras variables</b> (el verano dispara helados y ahogamientos).</div>
+      <div class="note t" style="margin-top:12px">Si dos series comparten una <b>tendencia</b> (el tiempo, el calor, la riqueza…), su r puede ser muy alto sin ninguna relación causal directa. Otras trampas: la <b>causalidad inversa</b> (ser alto te lleva al baloncesto, no al revés) y las <b>terceras variables</b> (el verano dispara helados y ahogamientos).</div>
     </div>
     <div class="card">
       <div id="spLegend" style="font-size:13px;margin-bottom:8px;font-weight:600"></div>
@@ -122,8 +122,8 @@
     <div class="grid g2">
       <div class="note t"><b>No experimental.</b> Datos ya observados (p. ej., regresión entre desempleo y robotización en 100 países). Difícil asegurar causalidad.</div>
       <div class="note g"><b>Experimental.</b> Manipulas la VI y mides la VD evitando otras causas (p. ej., medicamento vs placebo). Permite hablar de causalidad.</div>
-      <div class="note o"><b>El experimentador también contamina.</b> Aun sin querer, puede tratar o medir distinto a cada grupo. El remedio es <b>cegar</b>:</div>
-      <div class="note t"><b>Simple ciego:</b> el participante no sabe su grupo. <b>Doble ciego:</b> tampoco lo sabe el investigador. <b>Triple ciego:</b> ni siquiera quien analiza los datos. En 1988 <i>Nature</i> publicó que el agua «tiene memoria»; al replicarlo la BBC con <b>doble ciego</b>, el efecto desapareció.</div>
+      <div class="note o"><b>El experimentador también contamina.</b> Aun sin querer, puede tratar o medir distinto a cada grupo. Para reducir este riesgo podemos <b>cegar</b>:</div>
+      <div class="note t"><b>Simple ciego:</b> el participante no sabe su grupo. <b>Doble ciego:</b> tampoco lo sabe el investigador. <b>Triple ciego:</b> ni siquiera quien analiza los datos.</div>
     </div>
   </div>
 </section>
@@ -131,7 +131,7 @@
 <!-- ===== TAB 2 ===== -->
 <section class="panel" id="p2">
   <h2>¿Es un experimento? Constrúyelo y compruébalo</h2>
-  <p class="lead">Tres decisiones definen el diseño: si hay <b>asignación aleatoria (R)</b>, si hay <b>grupo de control</b> y si hay <b>pretest</b>. El <b>pretest</b> es una medición <b>antes</b> de aplicar el tratamiento (O₁): permite comprobar que los grupos partían iguales y medir el <i>cambio</i>, no solo el resultado final.</p>
+  <p class="lead">Tres decisiones definen el diseño: si hay <b>asignación aleatoria (R)</b>, si hay <b>grupo de control</b> y si hay <b>pretest</b>. El <b>pretest</b> es una medición <b>antes</b> de aplicar el tratamiento (O₁): permite evaluar si los grupos presentaban valores iniciales similares y medir el <i>cambio</i>, no solo el resultado final.</p>
   <div class="grid side">
     <div class="card">
       <div class="ctl">¿Asignación aleatoria (R)?
@@ -172,7 +172,7 @@
       <div class="note t" style="margin-bottom:8px"><b>Variables contaminantes.</b> Los grupos difieren en algo más que el tratamiento (edad, hora de medición…).</div>
       <div class="note t" style="margin-bottom:8px"><b>Mortalidad experimental.</b> Abandonos desiguales: los que quedan ya no son comparables.</div>
       <div class="note t" style="margin-bottom:8px"><b>Sesgo de selección.</b> Quién entra en cada grupo no es comparable (voluntarios = los más motivados).</div>
-      <div class="note t"><b>Sesgo del experimentador.</b> Trato o medición distintos según el grupo → se corrige cegando (pestaña 1).</div>
+      <div class="note t"><b>Sesgo del experimentador.</b> Trato o medición distintos según el grupo → se reduce mediante el cegamiento (pestaña 1).</div>
     </div>
     <div class="card">
       <h3 style="margin:0 0 10px;color:var(--orange)">Límites de la validez externa</h3>
@@ -228,11 +228,11 @@
     </div>
     <div class="note t" id="baMsg" style="margin-top:14px"></div>
     <div class="note o" style="margin-top:10px;font-size:13.5px"><b>Nota.</b> El color (entrenado / no entrenado) es solo una <b>ayuda visual</b>: no entra en ningún cálculo. Todo lo que se calcula y se compara son <b>medias de masa muscular</b> (variable continua).</div>
-    <div class="note t" style="margin-top:10px;font-size:13.5px"><b>Sobre «Emparejar por masa».</b> Ordena a las personas por masa muscular y las reparte en parejas parecidas, una a cada grupo, de modo que ambos parten con casi la <b>misma masa muscular media</b> (es un <b>emparejamiento</b>). Pero iguala <b>solo esa variable</b>; otras que no observas (edad, dieta, genética…) quedan sin garantía. Por eso la <b>asignación aleatoria (R)</b> es el método preferido: equilibra <b>todas</b> a la vez, en promedio.</div>
+    <div class="note t" style="margin-top:10px;font-size:13.5px"><b>Sobre «Emparejar por masa».</b> Ordena a las personas por masa muscular y forma parejas parecidas y asigna al azar una persona de cada pareja a cada grupo, de modo que ambos parten con casi la <b>misma masa muscular media</b> (es un <b>emparejamiento</b>). El emparejamiento favorece el equilibrio en masa muscular y la aleatorización favorece la comparabilidad en las demás variables, en promedio, sin garantizar grupos idénticos.</div>
   </div>
 
   <h3 style="margin:22px 0 4px">Comparación <u>entre grupos</u> (A frente a B): solapamiento de intervalos</h3>
-  <p class="lead" style="margin-bottom:14px">Cada grupo tiene su propio <b>intervalo de confianza</b>. La regla visual (la «vía rápida» que viste en el Tema 1): si los dos intervalos <b>se solapan</b>, no hay diferencia clara; si <b>no se solapan</b>, sí la hay. Compruébalo en dos momentos: en el <b>basal</b> (¿partían iguales los grupos?) y en el <b>postest</b> (¿tuvo efecto el suplemento?).</p>
+  <p class="lead" style="margin-bottom:14px">Cada grupo tiene su propio <b>intervalo de confianza</b>. La regla visual (la «vía rápida» que viste en el Tema 1): si los dos intervalos <b>se solapan</b>, la comparación visual no es concluyente; si <b>no se solapan</b>, hay evidencia visual de diferencia. Compruébalo en dos momentos: en el <b>basal</b> (¿presentaban valores iniciales similares?) y en el <b>postest</b> (¿tuvo efecto el suplemento?).</p>
   <div class="card">
     <canvas id="icCanvas" width="680" height="330"></canvas>
     <div class="note t" id="icMsg" style="margin-top:12px"></div>
@@ -242,20 +242,20 @@
   </div>
 
   <h3 style="margin:22px 0 4px">Comparación <u>dentro de un grupo</u> (antes vs después): análisis pareado</h3>
-  <p class="lead" style="margin-bottom:14px">Ahora <b>ya no comparamos A con B</b>, sino el <b>antes con el después</b> de un mismo grupo. Para eso no se miran los dos intervalos por separado (son las mismas personas medidas dos veces, datos <b>emparejados</b>), sino el <b>intervalo de las diferencias individuales</b> d = post − pre. Como cada persona es su propio control, es mucho más preciso.</p>
+  <p class="lead" style="margin-bottom:14px">Ahora <b>ya no comparamos A con B</b>, sino el <b>antes con el después</b> de un mismo grupo. Para eso no se miran los dos intervalos por separado (son las mismas personas medidas dos veces, datos <b>emparejados</b>), sino el <b>intervalo de las diferencias individuales</b> d = post − pre. Al comparar cada persona consigo misma, se reduce la influencia de las diferencias individuales.</p>
   <div class="card">
     <div class="formula">IC<sub>1−α</sub> = d̄ ± t<sub>α/2</sub> · ( s<sub>D</sub> / √n )</div>
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">Para cada persona se calcula su diferencia d = post − pre. Luego: <b>d̄</b> es la media de esas diferencias, <b>s<sub>D</sub></b> es su desviación estándar (la de las diferencias, no la de los datos originales) y <b>n</b> el número de personas. Se usa <b>t de Student</b> con <b>gl = n − 1</b>. Si el intervalo <b>no contiene el 0</b>, el cambio es significativo.</p>
   </div>
   <div class="card">
-    <canvas id="pairCanvas" width="680" height="170"></canvas>
+    <canvas id="pairCanvas" width="680" height="225"></canvas>
     <div class="note t" id="pairMsg" style="margin-top:12px"></div>
   </div>
   <div class="card" id="pairContrastCard" style="display:none">
     <div class="note g" id="pairContrast" style="font-size:13.5px"></div>
   </div>
   <div class="card">
-    <div class="note o" style="font-size:13.5px"><b>Conexión con el Tema 4.</b> Este intervalo de las diferencias es la base de la <b>prueba t para datos pareados</b> (antes/después de los mismos sujetos). Recuerda: que un grupo cambie del pre al post no basta por sí solo para atribuirlo al tratamiento (podría ser el paso del tiempo o un efecto placebo); por eso lo comparamos con el <b>grupo de control</b>.</div>
+    <div class="note o" style="font-size:13.5px"><b>Conexión con el Tema 4.</b> Este intervalo de las diferencias es la base de la <b>prueba t para datos pareados</b> (antes/después de los mismos sujetos). Recuerda: que un grupo cambie del pre al post no basta por sí solo para atribuirlo al tratamiento (podría ser el paso del tiempo o un efecto placebo); por eso comparamos directamente los cambios medios de A y B.</div>
   </div>
 </section>
 
@@ -393,14 +393,14 @@ function ntRender(){
     exp.innerHTML='Un solo grupo: <b>sin grupo de comparación</b> no sabes qué habría pasado sin el tratamiento'+(NT.r?' (la R no ayuda si no hay con quién comparar)':'')+(NT.p?'. El pretest permite ver el <i>cambio</i> (O₂ − O₁), pero ese cambio podría deberse a mil cosas (madurar, la época del año…), no al tratamiento':'')+'.';
   }else if(NT.r){
     pill.textContent='Experimento (puro)';pill.style.background='var(--green)';
-    exp.innerHTML='Aleatorización + control: el diseño que permite hablar de <b>causalidad</b>'+(NT.p?'. Con pretest, además compruebas la equivalencia inicial y analizas el <i>cambio</i> de cada grupo':'')+'.';
+    exp.innerHTML='Aleatorización + control: el diseño que permite hablar de <b>causalidad</b>'+(NT.p?'. Con pretest, además evalúas las diferencias iniciales y analizas el <i>cambio</i> de cada grupo':'')+'.';
   }else{
     pill.textContent='Cuasi-experimento';pill.style.background='var(--orange)';
-    exp.innerHTML='Hay comparación, pero los grupos <b>ya estaban formados</b> (clases, tiendas…): pueden diferir en más cosas que el tratamiento'+(NT.p?'. Aquí el pretest es <b>casi obligatorio</b>: es tu única forma de comprobar si partían iguales':'')+'.';
+    exp.innerHTML='Hay comparación, pero los grupos <b>no se asignaron al azar</b> (por ejemplo, clases o tiendas ya formadas): pueden diferir en más cosas que el tratamiento'+(NT.p?'. Aquí el pretest es <b>especialmente útil</b> para evaluar diferencias iniciales':'')+'.';
   }
   pre.innerHTML=NT.p
-    ?'<b>Pretest activado.</b> O₁ (y O₃) se miden <b>antes</b> del tratamiento: sirven para comprobar la <b>equivalencia inicial</b> de los grupos: en la pestaña 4 verás cómo comprobarlo con un intervalo de confianza.'
-    :'<b>Sin pretest.</b> Solo mides después (postest). Si asignaste con R, la equivalencia inicial está garantizada «en promedio»; si no, no podrás comprobarla.';
+    ?'<b>Pretest activado.</b> O₁ (y O₃) se miden <b>antes</b> del tratamiento: permiten evaluar las <b>diferencias iniciales</b> en la variable medida: en la pestaña 4 verás una comparación visual.'
+    :'<b>Sin pretest.</b> Solo mides después (postest). Si asignaste con R, se favorece la comparabilidad inicial en promedio; sin pretest no podrás comparar los valores iniciales de la variable medida.';
 }
 seg('ntR',v=>{NT.r=(v==='si');ntRender();});
 seg('ntC',v=>{NT.c=(v==='si');ntRender();});
@@ -409,7 +409,7 @@ ntRender();
 
 buildGame('ntgame',[
  {s:'<span class="mono">G1&nbsp;O1&nbsp;X&nbsp;O2</span>: a un único grupo se le mide, recibe el curso y se le vuelve a medir.',a:0,e:'Pretest-postest de <b>un solo grupo</b>: sigue siendo pre-experimento (no hay con quién comparar el cambio).'},
- {s:'<span class="mono">R&nbsp;G1&nbsp;O1&nbsp;X&nbsp;O2&nbsp;&nbsp;/&nbsp;&nbsp;R&nbsp;G2&nbsp;O3&nbsp;—&nbsp;O4</span>: asignación al azar, con medición antes y después.',a:1,e:'Experimento puro <b>con pretest</b>: R + control + equivalencia inicial comprobable.'},
+ {s:'<span class="mono">R&nbsp;G1&nbsp;O1&nbsp;X&nbsp;O2&nbsp;&nbsp;/&nbsp;&nbsp;R&nbsp;G2&nbsp;O3&nbsp;—&nbsp;O4</span>: asignación al azar, con medición antes y después.',a:1,e:'Experimento puro <b>con pretest</b>: R + control + medición inicial disponible.'},
  {s:'<span class="mono">G1&nbsp;X&nbsp;O1&nbsp;&nbsp;/&nbsp;&nbsp;G2&nbsp;—&nbsp;O2</span>: dos clases ya formadas, una usa la app y la otra no.',a:2,e:'Control sí, aleatorización no (grupos preexistentes): <b>cuasi-experimento</b>.'},
  {s:'Comparar tiendas que <b>ya tenían</b> programa de fidelización con tiendas que no lo tenían.',a:2,e:'Nadie asignó al azar: los grupos ya existían → <b>cuasi-experimento</b> (experimento natural).'}
 ],['Pre-experimento','Experimento','Cuasi-experimento'],3);
@@ -434,18 +434,22 @@ function simPopulation(){
   }
 }
 function simRand(){
+  SIM.mode="random"; SIM.pairs=[];
   const idx=SIM.people.map((p,i)=>i);
   for(let i=idx.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;const t=idx[i];idx[i]=idx[j];idx[j]=t;}
   SIM.grp=new Array(50).fill(1);idx.slice(0,25).forEach(i=>SIM.grp[i]=0);
 }
 function simBias(){
+  SIM.mode="bias"; SIM.pairs=[];
   const order=SIM.people.map((p,i)=>i).sort((a,b)=>SIM.people[b].v-SIM.people[a].v);
   SIM.grp=new Array(50).fill(1);order.slice(0,25).forEach(i=>SIM.grp[i]=0);
 }
 function simPair(){
+  SIM.mode="paired"; SIM.pairs=[];
   const order=SIM.people.map((p,i)=>i).sort((a,b)=>SIM.people[a].v-SIM.people[b].v);
   SIM.grp=new Array(SIM.people.length).fill(1);
   for(let k=0;k<order.length;k+=2){
+    SIM.pairs.push([order[k],order[k+1]]);
     const flip=Math.random()<0.5;
     SIM.grp[order[k]]=flip?0:1;
     if(k+1<order.length)SIM.grp[order[k+1]]=flip?1:0;
@@ -460,7 +464,7 @@ function overlap(a,b){return (a.lo<=b.hi)&&(b.lo<=a.hi);}
 function pairDraw(){
   const cv=document.getElementById('pairCanvas'),X=cv.getContext('2d'),W=cv.width,H=cv.height;X.clearRect(0,0,W,H);
   const dA=SIM._dA,dB=SIM._dB;if(!dA||!dB)return;
-  const padL=90,padR=30,lo=Math.min(dA.lo,dB.lo,0)-1,hi=Math.max(dA.hi,dB.hi,0)+1;
+  const dif=SIM._diff; const padL=90,padR=30,lo=Math.min(dA.lo,dB.lo,dif.lo,0)-1,hi=Math.max(dA.hi,dB.hi,dif.hi,0)+1;
   const Xv=v=>padL+(v-lo)/(hi-lo)*(W-padL-padR),axY=H-30;
   X.strokeStyle='#0E2841';X.setLineDash([4,3]);X.lineWidth=1.4;X.beginPath();X.moveTo(Xv(0),14);X.lineTo(Xv(0),axY);X.stroke();X.setLineDash([]);
   X.fillStyle='#0E2841';X.font='bold 11px Segoe UI';X.textAlign='center';X.fillText('0',Xv(0),11);
@@ -476,7 +480,7 @@ function pairDraw(){
     X.fillStyle=col;X.font='bold 11px Segoe UI';X.textAlign='left';X.fillText(lab,14,y+4);
     X.fillStyle='#55606A';X.font='11px Segoe UI';X.textAlign='center';X.fillText('[ '+fmt(ci.lo,1)+' ; '+fmt(ci.hi,1)+' ]',Xv(ci.m),y-11);
   }
-  bar(dA,48,'#156082','A');bar(dB,96,'#E97132','B');
+  bar(dA,48,'#156082','A');bar(dB,96,'#E97132','B');bar(dif,150,'#2E7D32','A − B');
 }
 function simData(){
   const A=[],B=[],pA=[],pB=[];
@@ -493,18 +497,18 @@ function simRender(){
     const d=document.createElement('div');
     d.className='ball '+(p.adv?'adv':'beg');d.textContent=p.v;
     d.title=(p.adv?'Entrenado':'No entrenado')+' \u00b7 masa muscular '+p.v+' kg (clic para cambiar de grupo)';
-    d.onclick=()=>{SIM.grp[i]=1-SIM.grp[i];simRender();};
+    d.onclick=()=>{SIM.grp[i]=1-SIM.grp[i];SIM.mode="manual";SIM.pairs=[];simRender();};
     (SIM.grp[i]===0?bA:bB).appendChild(d);
   });
   const {A,B,pA,pB}=simData();
   document.getElementById('stA').innerHTML=(A.length?('n = <b>'+A.length+'</b> \u00b7 masa media = <b>'+fmt(mean(A),1)+' kg</b>'):'n = 0');
   document.getElementById('stB').innerHTML=(B.length?('n = <b>'+B.length+'</b> \u00b7 masa media = <b>'+fmt(mean(B),1)+' kg</b>'):'n = 0');
   const baMsg=document.getElementById('baMsg');
-  if(!A.length||!B.length){
-    baMsg.className='note o';baMsg.innerHTML='Necesitas deportistas en <b>ambos</b> grupos para poder comparar.';
+  if(A.length<2||B.length<2){
+    baMsg.className='note o';baMsg.innerHTML='Necesitas al menos dos personas en <b>cada grupo</b> para calcular los intervalos.';
     icX.clearRect(0,0,icCv.width,icCv.height);
     document.getElementById('icMsg').innerHTML='';document.getElementById('icInterp').innerHTML='';
-    const pc=document.getElementById('pairCanvas').getContext('2d');pc.clearRect(0,0,680,170);document.getElementById('pairMsg').innerHTML='';
+    const pc=document.getElementById('pairCanvas').getContext('2d');pc.clearRect(0,0,680,225);document.getElementById('pairMsg').innerHTML='';
     document.getElementById('pairContrastCard').style.display='none';
     return;
   }
@@ -514,20 +518,28 @@ function simRender(){
   SIM._bas={A:ci1(A),B:ci1(B)};SIM._post={A:ci1(pA),B:ci1(pB)};
   icDraw();
   const basOv=overlap(SIM._bas.A,SIM._bas.B),postOv=overlap(SIM._post.A,SIM._post.B),icMsg=document.getElementById('icMsg');
-  if(basOv&&!postOv){icMsg.className='note g';icMsg.innerHTML='<b>Dise\u00f1o limpio.</b> En el basal los intervalos <b>se solapan</b> (grupos equivalentes de partida) y en el postest <b>dejan de solaparse</b>: hay evidencia de un efecto <b>atribuible al suplemento</b>.';}
-  else if(basOv&&postOv){icMsg.className='note t';icMsg.innerHTML='<b>Grupos equivalentes, sin efecto detectable.</b> Los intervalos se solapan al inicio y <b>siguen solap\u00e1ndose</b> tras el tratamiento: no hay evidencia de que el suplemento funcione'+(SIM.eff>0?' (con un efecto real peque\u00f1o frente a la variabilidad, la muestra puede no bastar para detectarlo)':'')+'.';}
-  else if(!basOv&&!postOv){icMsg.className='note o';icMsg.innerHTML='<b>\u00a1Cuidado, trampa!</b> En el postest no se solapan\u2026 pero es que <b>ya no se solapaban en el basal</b>: los grupos no part\u00edan iguales, as\u00ed que esa diferencia final se confunde con la ventaja inicial'+(SIM.eff===0?' (de hecho, el efecto real que fijaste es 0)':'')+'.';}
-  else{icMsg.className='note o';icMsg.innerHTML='<b>Grupos no equivalentes de inicio</b> (sus intervalos ya no se solapaban en el basal). Con este reparto, cualquier conclusi\u00f3n sobre el suplemento queda comprometida.';}
+  const randomized=SIM.mode==='random'||SIM.mode==='paired';
+  icMsg.className=randomized?'note t':'note o';
+  icMsg.innerHTML=(randomized?'<b>Diseño aleatorizado.</b> La asignación al azar favorece la comparabilidad.':'<b>Reparto no aleatorio.</b> Las diferencias podrían estar influidas por el sesgo de selección.')+' En el basal '+(basOv?'los intervalos se solapan; esto no demuestra igualdad.':'los intervalos no se solapan; hay evidencia visual de diferencias iniciales.')+' En el postest '+(postOv?'el solapamiento no permite concluir por sí solo.':'hay evidencia visual de diferencia entre grupos.')+' Compara también los cambios medios más abajo.';
   document.getElementById('icInterp').innerHTML='<b>Nota.</b> El solapamiento es una v\u00eda r\u00e1pida y algo <b>conservadora</b>: si los intervalos se solapan solo un poco, el <b>intervalo de la diferencia de medias de dos grupos independientes</b> (el del Tema 1) afina m\u00e1s y a veces detecta diferencia aunque se toquen. En el Tema 4 lo haremos tambi\u00e9n con pruebas de hip\u00f3tesis.';
   const dA=pA.map((v,i)=>v-A[i]),dB=pB.map((v,i)=>v-B[i]);
   SIM._dA=ci1(dA);SIM._dB=ci1(dB);
+  if(SIM.mode==='paired'){
+    SIM._diff=ci1(SIM.pairs.map(([i,j])=>SIM.eff+(SIM.grp[i]===0?SIM.people[i].np-SIM.people[j].np:SIM.people[j].np-SIM.people[i].np)));
+  }else{
+    const va=sdv(dA)**2/dA.length,vb=sdv(dB)**2/dB.length,m=mean(dA)-mean(dB),se=Math.sqrt(va+vb);
+    const df=se>0?(va+vb)**2/(va**2/(dA.length-1)+vb**2/(dB.length-1)):dA.length+dB.length-2;
+    const margin=tCrit(0.95,df)*se; SIM._diff={m,lo:m-margin,hi:m+margin};
+  }
   pairDraw();
   const aEff=!(SIM._dA.lo<=0&&SIM._dA.hi>=0),bEff=!(SIM._dB.lo<=0&&SIM._dB.hi>=0),pm=document.getElementById('pairMsg');
-  pm.className=(aEff&&!bEff)?'note g':'note t';
-  pm.innerHTML='<b>Grupo A (suplemento):</b> d\u0304 = '+(SIM._dA.m>=0?'+':'\u2212')+fmt(Math.abs(SIM._dA.m),1)+' kg \u00b7 s<sub>D</sub> = '+fmt(SIM._dA.s,1)+' kg \u00b7 IC [ '+fmt(SIM._dA.lo,1)+' ; '+fmt(SIM._dA.hi,1)+' ] \u2192 '+(aEff?'<b>no contiene el 0</b>: cambio significativo':'contiene el 0: sin cambio claro')+'. &nbsp; <b>Grupo B (control):</b> d\u0304 = '+(SIM._dB.m>=0?'+':'\u2212')+fmt(Math.abs(SIM._dB.m),1)+' kg \u00b7 s<sub>D</sub> = '+fmt(SIM._dB.s,1)+' kg \u00b7 IC [ '+fmt(SIM._dB.lo,1)+' ; '+fmt(SIM._dB.hi,1)+' ] \u2192 '+(bEff?'cambia':'sin cambio')+'.';
+  pm.className='note t';
+  pm.innerHTML='<b>Grupo A (suplemento):</b> d\u0304 = '+(SIM._dA.m>=0?'+':'\u2212')+fmt(Math.abs(SIM._dA.m),1)+' kg \u00b7 s<sub>D</sub> = '+fmt(SIM._dA.s,1)+' kg \u00b7 IC [ '+fmt(SIM._dA.lo,1)+' ; '+fmt(SIM._dA.hi,1)+' ] \u2192 '+(aEff?'<b>no contiene el 0</b>: cambio significativo':'contiene el 0: sin cambio claro')+'. &nbsp; <b>Grupo B (control):</b> d\u0304 = '+(SIM._dB.m>=0?'+':'\u2212')+fmt(Math.abs(SIM._dB.m),1)+' kg \u00b7 s<sub>D</sub> = '+fmt(SIM._dB.s,1)+' kg \u00b7 IC [ '+fmt(SIM._dB.lo,1)+' ; '+fmt(SIM._dB.hi,1)+' ] \u2192 '+(bEff?'cambio significativo':'sin cambio significativo')+'.';
   const cc=document.getElementById('pairContrastCard'),ct=document.getElementById('pairContrast');
-  if(postOv&&aEff&&!bEff){cc.style.display='';ct.innerHTML='<b>\u00bfVes el contraste?</b> Entre grupos (A vs B) los intervalos <b>se solapan</b> y no se detecta el efecto, pero el an\u00e1lisis pareado de A <b>s\u00ed</b> lo detecta. No es contradicci\u00f3n: el pareado es <b>m\u00e1s potente</b> porque cada persona es su propio control y elimina la variabilidad entre personas.';}
-  else{cc.style.display='none';}
+  const dif=SIM._diff, sig=dif.lo>0||dif.hi<0;
+  cc.style.display='';ct.className=sig&&randomized?'note g':'note t';
+  ct.innerHTML='<b>Diferencia de cambios medios (A − B):</b> '+fmt(dif.m,2)+' kg · IC 95 % ['+fmt(dif.lo,2)+' ; '+fmt(dif.hi,2)+']. '+(sig?(dif.lo>0?'A ha aumentado significativamente más que B.':'El cambio medio de A es significativamente menor que el de B.'):'El intervalo contiene el 0: no hay evidencia suficiente de diferencia entre los cambios.')+' '+(randomized?'La asignación aleatoria permite interpretar esta comparación como evidencia sobre el efecto del suplemento.':'Sin asignación aleatoria, no atribuyas automáticamente la diferencia al suplemento.')+' Que un grupo cambie significativamente y otro no, por sí solo, no demuestra que sus cambios sean distintos.';
+
 }
 function phaseDraw(title,ciA,ciB,yTop,xmin,xmax,padL,padR){
   const W=icCv.width,Xv=v=>padL+(v-xmin)/(xmax-xmin)*(W-padL-padR);
@@ -537,7 +549,7 @@ function phaseDraw(title,ciA,ciB,yTop,xmin,xmax,padL,padR){
   else{const x0=Xv(left.hi),x1=Xv(right.lo);icX.fillStyle='rgba(46,125,50,.12)';icX.fillRect(x0,yTop+8,Math.max(x1-x0,1),64);}
   icX.fillStyle='#0E2841';icX.font='bold 12.5px Segoe UI';icX.textAlign='left';icX.fillText(title,14,yTop+6);
   icX.textAlign='right';icX.font='bold 12px Segoe UI';icX.fillStyle=ov?'#E97132':'#2E7D32';
-  icX.fillText(ov?'se solapan \u2192 sin diferencia clara':'no se solapan \u2192 hay diferencia',W-padR,yTop+72);
+  icX.fillText(ov?'se solapan: comparación no concluyente':'no se solapan: evidencia visual de diferencia',W-padR,yTop+72);
   function bar(ci,y,col,lab){
     icX.strokeStyle=col;icX.lineWidth=6;icX.beginPath();icX.moveTo(Xv(ci.lo),y);icX.lineTo(Xv(ci.hi),y);icX.stroke();
     icX.lineWidth=2;[ci.lo,ci.hi].forEach(v=>{icX.beginPath();icX.moveTo(Xv(v),y-8);icX.lineTo(Xv(v),y+8);icX.stroke();});
@@ -572,24 +584,23 @@ simPopulation();simRand();simRender();
 
 /* ===== TAB 5 (id p6): reto ===== */
 const QUIZ6=[
- {s:'Dos variables tienen r = 0,9. \u00bfQu\u00e9 podemos afirmar?',o:['Que una causa la otra','Que se mueven juntas; podr\u00eda haber una tercera variable, causalidad inversa o coincidencia','Que no hay relaci\u00f3n alguna'],a:1,e:'La correlaci\u00f3n describe co-movimiento; la causalidad exige un experimento.'},
- {s:'\u00bfQu\u00e9 a\u00f1ade el <b>pretest</b> a un dise\u00f1o?',o:['Aumenta el tama\u00f1o muestral','Permite comprobar la equivalencia inicial y medir el cambio','Sustituye al grupo de control'],a:1,e:'O\u2081 se mide antes del tratamiento: verifica el punto de partida; no sustituye al control.'},
+ {s:'Dos variables tienen r = 0,9. \u00bfQu\u00e9 podemos afirmar?',o:['Que una causa la otra','Que se mueven juntas; podr\u00eda haber una tercera variable, causalidad inversa o coincidencia','Que no hay relaci\u00f3n alguna'],a:1,e:'La correlaci\u00f3n describe co-movimiento; la correlación por sí sola no establece causalidad.'},
+ {s:'\u00bfQu\u00e9 a\u00f1ade el <b>pretest</b> a un dise\u00f1o?',o:['Aumenta el tama\u00f1o muestral','Permite evaluar diferencias iniciales y medir el cambio','Sustituye al grupo de control'],a:1,e:'O\u2081 se mide antes del tratamiento: permite evaluar el punto de partida; no sustituye al control.'},
  {s:'<span class="mono">G1 O1 X O2 / G2 O3 \u2014 O4</span> con dos sucursales ya existentes es un\u2026',o:['Pre-experimento','Experimento puro','Cuasi-experimento'],a:2,e:'Hay control y pretest, pero sin asignaci\u00f3n aleatoria (grupos preexistentes): cuasi-experimento.'},
- {s:'\u00abDoble ciego\u00bb significa que\u2026',o:['El participante no sabe su grupo; el investigador s\u00ed','Ni participante ni investigador conocen la asignaci\u00f3n','Los datos se analizan dos veces'],a:1,e:'As\u00ed se elimina el sesgo del experimentador (recuerda el \u00abagua con memoria\u00bb).'},
- {s:'\u00bfEs imprescindible medir siempre un <b>pretest</b> (antes) para hacer un experimento v\u00e1lido?',o:['S\u00ed, sin pretest el experimento no vale','No: con una buena aleatorizaci\u00f3n se espera que los grupos partan equivalentes','No: el pretest solo sirve para rellenar datos'],a:1,e:'No es <b>estrictamente</b> obligatorio: con una buena aleatorizaci\u00f3n se espera que los grupos partan equivalentes, y comparar solo el postest ya da una estimaci\u00f3n v\u00e1lida del efecto. Ahora bien, el pretest es muy <b>recomendable</b> casi siempre: permite comprobar el punto de partida, medir el cambio de cada sujeto y gana precisi\u00f3n (an\u00e1lisis pareado). Y es <b>imprescindible</b> cuando no hay aleatorizaci\u00f3n (cuasi-experimentos). La respuesta correcta descarta el \u00absiempre obligatorio\u00bb, no le quita valor al pretest.'},
- {s:'En el an\u00e1lisis pareado de un grupo, el IC de las diferencias (post \u2212 pre) es [\u22120,4 ; 0,9]. \u00bfQu\u00e9 se concluye?',o:['Que el grupo mejor\u00f3 con seguridad','Que no hay cambio significativo: el intervalo contiene el 0','Que el experimento est\u00e1 mal hecho'],a:1,e:'Al contener el 0, no hay evidencia de cambio entre el antes y el despu\u00e9s: el tratamiento no muestra efecto en ese grupo. Que un tratamiento se aplique no garantiza que funcione.'}
+ {s:'\u00abDoble ciego\u00bb significa que\u2026',o:['El participante no sabe su grupo; el investigador s\u00ed','Ni participante ni investigador conocen la asignaci\u00f3n','Los datos se analizan dos veces'],a:1,e:'Así se reduce el riesgo de sesgo del experimentador.'},
+ {s:'\u00bfEs imprescindible medir siempre un <b>pretest</b> (antes) para hacer un experimento v\u00e1lido?',o:['S\u00ed, sin pretest el experimento no vale','No: con una buena aleatorizaci\u00f3n se espera que los grupos partan equivalentes','No: el pretest solo sirve para rellenar datos'],a:1,e:'No es <b>estrictamente</b> obligatorio: con una buena aleatorizaci\u00f3n se espera que los grupos partan equivalentes, y comparar solo el postest ya da una estimaci\u00f3n v\u00e1lida del efecto. Ahora bien, el pretest es muy <b>recomendable</b> casi siempre: permite comprobar el punto de partida, medir el cambio de cada sujeto y gana precisi\u00f3n (an\u00e1lisis pareado). Es especialmente útil cuando no hay aleatorización (cuasi-experimentos). La respuesta correcta descarta el \u00absiempre obligatorio\u00bb, no le quita valor al pretest.'},
+ {s:'En el an\u00e1lisis pareado de un grupo, el IC de las diferencias (post \u2212 pre) es [\u22120,4 ; 0,9]. \u00bfQu\u00e9 se concluye?',o:['Que el grupo mejor\u00f3 con seguridad','Que no hay cambio significativo: el intervalo contiene el 0','Que el experimento est\u00e1 mal hecho'],a:1,e:'Al contener el 0, no hay evidencia de cambio entre el antes y el despu\u00e9s: no se ha detectado un cambio estadísticamente significativo. Para evaluar el efecto del tratamiento hay que compararlo con el control.'}
 ];
 function q6render(){buildGame('quiz6',QUIZ6,null,1);}
 document.getElementById('q6reset').onclick=q6render;
 q6render();
-</script>  
 
-  
+</script>
+</body>
+</html>
+
 <script
   data-goatcounter="https://jlab.goatcounter.com/count"
   async
   src="//gc.zgo.at/count.js">
 </script>
-
-</body>
-</html>
