@@ -147,12 +147,11 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
     <button data-tab="tab1" class="on">1 · La lógica</button>
     <button data-tab="tab2">2 · Laboratorio</button>
     <button data-tab="tab3">3 · Juego de zonas</button>
-    <!-- Pestaña 4 desactivada (no borrada): <button data-tab="tab4">4 · Errores I y II</button> -->
-    <button data-tab="tab4" style="display:none">4 · Errores I y II</button>
-    <button data-tab="tabSim">4 · Simulaciones error tipo I y II</button>
-    <button data-tab="tab5">5 · ¿Qué test uso?</button>
-    <button data-tab="tabEx">6 · Ejercicios</button>
-    <button data-tab="tab6">7 · Reto final</button>
+    <button data-tab="tab4">4 · Errores I y II</button>
+    <button data-tab="tabSim">5 · Simulaciones error tipo I y II</button>
+    <button data-tab="tab5">6 · ¿Qué test uso?</button>
+    <button data-tab="tabEx">7 · Ejercicios</button>
+    <button data-tab="tab6">8 · Reto final</button>
   </nav>
 </header>
 
@@ -165,7 +164,7 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
     <p>Para responderla trabajamos siempre con dos hipótesis enfrentadas:</p>
     <ul>
       <li><b>H₀ (hipótesis nula):</b> la suposición de partida sobre un parámetro poblacional (μ, p). Se mantiene mientras no haya evidencia fuerte en su contra: funciona como la presunción de inocencia.</li>
-      <li><b>H₁ (hipótesis alternativa):</b> la que solo se acepta si los datos resultan incompatibles con H₀.</li>
+      <li><b>H₁ (hipótesis alternativa):</b> la que solo se respalda cuando los datos aportan evidencia suficiente contra H₀.</li>
     </ul>
     <div class="note t">Las dos hipótesis hablan <b>siempre de la población</b> (μ, p), nunca de la muestra (x̄, p̂). La muestra es la evidencia, no la hipótesis.</div>
   </div>
@@ -195,8 +194,8 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
   <div class="card">
     <h3>El proceso, en 5 pasos</h3>
     <div class="steps">
-      <div class="step"><div class="stepnum">1</div><div><b>Plantea H₀ y H₁ sobre el parámetro</b> (el igual, a H₀) y fija α antes de mirar los datos.<div class="small">α = nivel de significación: tu tolerancia al falso positivo. Habitual: 1 %, 5 % o 10 %.</div></div></div>
-      <div class="step"><div class="stepnum">2</div><div><b>Recoge la muestra y resume la discrepancia con un estadístico de prueba.</b><div class="small">Mide cuántos errores estándar separan lo observado de lo que dice H₀. Cada test tiene su fórmula (z, t, F...).</div></div></div>
+      <div class="step"><div class="stepnum">1</div><div><b>Plantea H₀ y H₁ sobre el parámetro</b> (el igual, a H₀) y fija α antes de mirar los datos.<div class="small">α = nivel de significación: la probabilidad de falso positivo (error tipo I) que toleras. Habitual: 1 %, 5 % o 10 %.</div></div></div>
+      <div class="step"><div class="stepnum">2</div><div><b>Recoge la muestra y resume la discrepancia con un estadístico de prueba.</b><div class="small">En las pruebas z y t, mide cuántos errores estándar separan lo observado de lo que dice H₀. Cada test tiene su propio estadístico (z, t, F...).</div></div></div>
       <div class="step"><div class="stepnum">3</div><div><b>Calcula el p-valor</b> a partir del estadístico.<div class="small">En el curso lo calculará siempre R; aquí lo importante es entender qué significa.</div></div></div>
       <div class="step"><div class="stepnum">4</div><div><b>Decide, por cualquiera de las dos vías (equivalentes):</b> con p-valor, rechazas H₀ si p ≤ α; o con zona de rechazo, rechazas H₀ si el estadístico observado cae más allá del valor crítico que deja α en la(s) cola(s).<div class="small">Las dos llevan siempre a la misma decisión.</div></div></div>
       <div class="step"><div class="stepnum">5</div><div><b>Traduce la decisión al contexto</b> del problema... y recuerda qué NO has demostrado.</div></div>
@@ -207,10 +206,10 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
     <h3>Dos formas de ver la misma distribución</h3>
     <p>El estadístico de prueba compara la media de tu muestra con la que dice H₀. Esa comparación puede mirarse de dos maneras, y conviene tener claras ambas porque las verás por todo el tema:</p>
     <ul>
-      <li><b>En las unidades originales.</b> Si H₀ fuese cierta y repitiésemos el muestreo muchas veces, las medias muestrales x̄ formarían una campana centrada en el valor de H₀ y de anchura el error estándar (EE = s/√n). Cuanta más muestra, más estrecha es esa campana, porque las medias varían menos.</li>
+      <li><b>En las unidades originales.</b> Si H₀ fuese cierta y repitiésemos el muestreo muchas veces, las medias muestrales x̄ formarían una campana centrada en el valor de H₀ y con desviación típica igual al error estándar (EE = s/√n). Cuanta más muestra, más estrecha es esa campana, porque las medias varían menos.</li>
       <li><b>Tipificada (en z o t).</b> Si a esa media le restamos el valor de H₀ y dividimos entre el error estándar, la campana se convierte en una curva estándar centrada en 0, donde el eje ya no son minutos o euros sino "cuántos errores estándar me separo de H₀". Es la misma información, reescalada.</li>
     </ul>
-    <p>¿Por qué molestarnos en tipificar? Porque la curva tipificada es <b>siempre la misma</b>, sin importar las unidades del problema, y eso permite usar los mismos valores críticos (el famoso 1,96, por ejemplo) en cualquier contraste. En la pestaña del laboratorio podrás mover las dos a la vez y ver cómo se corresponden.</p>
+    <p>¿Por qué molestarnos en tipificar? Porque la curva tipificada <b>no depende de las unidades</b> del problema: la normal tipificada es siempre la misma y la t solo cambia con los grados de libertad. Así, un mismo valor crítico sirve para cualquier contraste con la misma distribución, el mismo α y el mismo número de colas (por ejemplo, 1,96 para z con α = 5 % y dos colas). En la pestaña del laboratorio podrás mover las dos a la vez y ver cómo se corresponden.</p>
   </div>
 
   <div class="card">
@@ -225,7 +224,7 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
 
   <div class="card">
     <h3>No rechazar H₀ no es demostrarla</h3>
-    <p>Si p &gt; α solo puedes decir que <b>la evidencia no basta</b> para descartar H₀. Quizá no hay efecto... o quizá tu muestra es demasiado pequeña para detectarlo. Lo verás en vivo en las pestañas 2 y 4.</p>
+    <p>Si p &gt; α solo puedes decir que <b>la evidencia no basta</b> para descartar H₀. Quizá no hay efecto... o quizá tu muestra es demasiado pequeña para detectarlo. Lo verás en vivo en las pestañas 2, 4 y 5.</p>
   </div>
 
   <div class="card">
@@ -426,10 +425,10 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
     <div class="note t">La distribución que se representa es la de la hipótesis nula. Con los botones eliges cuál es la media poblacional verdadera de la que salen las muestras:
       <ul style="margin:6px 0 0">
         <li>Media real <b>100</b> → H₀ cierta: lo que caiga en rechazo es <b>error tipo I</b>.</li>
-        <li>Media real <b>90</b> o <b>110</b> → H₀ falsa: lo que caiga en NO rechazo es <b>error tipo II</b>; en rechazo, acierto.</li>
+        <li>Media real <b>95</b> o <b>105</b> → H₀ falsa: lo que caiga en NO rechazo es <b>error tipo II</b>; en rechazo, acierto.</li>
       </ul>
     </div>
-    <p class="small">Cada punto es la media de una muestra tomada al azar de una población cuya media defines tú: 90, 100 o 110. El eje va en la escala original de los datos, sin tipificar.</p>
+    <p class="small">Cada punto es la media de una muestra tomada al azar de una población cuya media defines tú: 95, 100 o 105. El eje va en la escala original de los datos, sin tipificar.</p>
   </div>
 
   <div class="card">
@@ -437,9 +436,9 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
     <div class="ctrls">
       <div class="ctrl" style="flex:0 1 auto"><label>Media real de la población (de donde salen las muestras)</label>
         <div class="segbtns" id="simMuSel">
-          <button class="seg" data-val="90">90</button>
+          <button class="seg" data-val="95">95</button>
           <button class="seg on" data-val="100">100</button>
-          <button class="seg" data-val="110">110</button>
+          <button class="seg" data-val="105">105</button>
         </div>
       </div>
       <div class="ctrl" style="flex:0 1 auto"><label>Nivel de significación α</label>
@@ -466,10 +465,10 @@ footer img.logo{height:56px;display:block;margin:0 auto 8px}
   <div class="card">
     <h3>Prueba esto</h3>
     <ol>
-      <li><b>El error tipo I es α, literalmente.</b> Deja la media real en 100 (H₀ cierta) y genera 200 estudios con α = 5 %: mira qué porcentaje cae en las zonas rojas. Cámbialo a α = 1 % y repite. El azar del muestreo produce falsos positivos exactamente al ritmo que toleras.</li>
-      <li><b>Aparece el error tipo II.</b> Pon la media real en 110: ahora H₀ es falsa. Verás muchísimas medias cayendo en la zona central de NO rechazo de la H₀ (naranja): son efectos reales que no detectas. Ese es β.</li>
-      <li><b>Da igual el lado.</b> Cambia la media real a 90: la situación es simétrica, las muestras se desplazan hacia la izquierda y el error tipo II aparece igual.</li>
-      <li><b>Bajar α no sale gratis.</b> Con la media real en 110, baja α a 1 %: las zonas de rechazo se encogen, así que bajan los falsos positivos (tipo I) pero suben los errores tipo II.</li>
+      <li><b>La probabilidad de error tipo I es α.</b> Deja la media real en 100 (H₀ cierta) y genera 200 estudios con α = 5 %: mira qué porcentaje cae en las zonas rojas. Cámbialo a α = 1 % y repite. A largo plazo, el azar del muestreo produce falsos positivos aproximadamente al ritmo α que toleras.</li>
+      <li><b>Aparece el error tipo II.</b> Pon la media real en 105: ahora H₀ es falsa, pero la diferencia es pequeña frente al error estándar (2,45). Casi la mitad de las medias caen en la zona central de NO rechazo de la H₀ (naranja): son efectos reales que no detectas. Su probabilidad es β.</li>
+      <li><b>Da igual el lado.</b> Cambia la media real a 95: la situación es simétrica, las muestras se desplazan hacia la izquierda y el error tipo II aparece igual.</li>
+      <li><b>Bajar α no sale gratis.</b> Con la media real en 105, baja α a 1 %: las zonas de rechazo se encogen, así que bajan los falsos positivos (tipo I) pero suben los errores tipo II.</li>
     </ol>
   </div>
 </section>
@@ -809,7 +808,7 @@ function labUpdate(){
     var h1txt=LAB.tail==='right'?'μ > 30: los repartos tardan más de lo prometido':
               (LAB.tail==='left'?'μ < 30: se entrega más rápido de lo prometido':'μ ≠ 30: el tiempo medio no es el prometido');
     $('labDec').innerHTML='RECHAZAMOS H₀ &nbsp;·&nbsp; p-valor = '+fmtPtxt(r.p)+' ≤ α = '+fmt(LAB.alpha*100,0)+' % &nbsp;·&nbsp; '+stn+' observado ('+fmt(r.stat,2)+') en zona de rechazo';
-    accion='La muestra es incompatible con H₀: aceptamos H₁ ('+h1txt+'). Si H₀ fuera cierta, una muestra tan extrema como esta aparecería solo un '+fmtPtxt(r.p)+' de las veces.';
+    accion='La muestra aporta evidencia contra H₀ y a favor de H₁ ('+h1txt+'). Si H₀ fuera cierta, una muestra tan extrema como esta aparecería solo un '+fmtPtxt(r.p)+' de las veces.';
   }else{
     $('labDec').innerHTML='NO rechazamos H₀ &nbsp;·&nbsp; p-valor = '+fmtPtxt(r.p)+' > α = '+fmt(LAB.alpha*100,0)+' % &nbsp;·&nbsp; '+stn+' observado ('+fmt(r.stat,2)+') en zona de no rechazo';
     accion='La muestra es compatible con H₀: no hay evidencia suficiente en su contra. Ojo: eso no demuestra que H₀ sea cierta; quizá el efecto existe pero la muestra no basta para detectarlo.';
@@ -1164,7 +1163,7 @@ var LEAVES={
     formula:'z = (p̂ − p₀) / √(p₀(1−p₀)/n)',
     dist:'Normal estándar N(0,1)',
     sup:'Variable binomial · n ≥ 25',
-    r:'prop.test(x, n, p = 0.4) · usa χ², equivalente al contraste z',
+    r:'prop.test(x, n, p = 0.4, correct = FALSE) · usa χ²; sin corrección de Yates equivale al contraste z',
     py:'statsmodels.stats.proportion.proportions_ztest(x, n, value=0.4)'},
   z2p:{name:'Prueba z de dos proporciones (combinada)',
     cuando:'Comparas las proporciones de éxito de dos grupos independientes.',
@@ -1172,7 +1171,7 @@ var LEAVES={
     formula:'p̂ = (x₁+x₂)/(n₁+n₂) · z = (p̂₁ − p̂₂) / √(p̂(1−p̂)(1/n₁ + 1/n₂))',
     dist:'Normal estándar N(0,1)',
     sup:'Grupos independientes y binomiales · n₁, n₂ ≥ 25. El contraste combina porque H₀ asume p₁ = p₂',
-    r:'prop.test(c(x1, x2), c(n1, n2))',
+    r:'prop.test(c(x1, x2), c(n1, n2), correct = FALSE)',
     py:'statsmodels.stats.proportion.proportions_ztest([x1, x2], [n1, n2])'},
   anova:{name:'ANOVA de un factor',
     cuando:'Comparas las medias de tres o más grupos independientes a la vez.',
@@ -1207,8 +1206,8 @@ var LEAVES={
     r:'cor.test(x, y, method = "pearson")',
     py:'scipy.stats.pearsonr(x, y)'},
   spear:{name:'Correlación de Spearman (relación monótona)',
-    cuando:'Quieres saber si dos variables se mueven juntas de forma MONÓTONA (al crecer una, la otra crece o decrece), aunque no sea en línea recta. Trabaja con rangos: robusta a atípicos y no exige normalidad. Es la que usamos para independencia.',
-    h0:'H₀: las variables son independientes (ρ_s = 0)',
+    cuando:'Quieres saber si dos variables se mueven juntas de forma MONÓTONA (al crecer una, la otra crece o decrece), aunque no sea en línea recta. Trabaja con rangos: robusta a atípicos y no exige normalidad. Es la que usamos para contrastar independencia, entendida como ausencia de relación monótona.',
+    h0:'H₀: no hay asociación monótona entre las variables (ρ_s = 0)',
     formula:'ρ_s = correlación de Pearson aplicada a los rangos de x e y',
     dist:'Distribución propia de ρ_s (p-valor en R/Python)',
     sup:'Pares (x, y) de los mismos individuos; relación monótona (no necesariamente lineal)',
@@ -1392,7 +1391,7 @@ var TGGENS=[
     var p=pick(PROPM),co=pick(CO),pct=ri(20,60),n=ri(120,400);
     return {key:'z1p',
       q:cap(co)+' afirma que '+p+' es del '+pct+' %. Para verificarlo encuesta a '+n+' clientes y observa la proporción de la muestra.',
-      expl:'Una sola proporción frente a un valor de referencia p₀ → prueba z de una proporción (con p₀ dentro del error estándar).'};
+      expl:'Una sola proporción frente a un valor de referencia p₀ → prueba z de una proporción (el error estándar se calcula con p₀).'};
   },
   function(){/* z2p */
     var p=pick(PROPM),co=pick(CO),g=pick(G2),n1=ri(120,250),n2=ri(120,250),x1=ri(30,90),x2=ri(30,90);
@@ -1570,7 +1569,7 @@ function exGenM1(){
   var frase=tail==='right'?('sospecha que '+m+' SUPERA esa referencia'):(tail==='left'?('sospecha que '+m+' ha caído POR DEBAJO de esa referencia'):('cree que '+m+' YA NO COINCIDE con esa referencia (en cualquier dirección)'));
   var h1c=tail==='right'?('μ > '+ref):(tail==='left'?('μ < '+ref):('μ ≠ '+ref));
   return {kind:'m1',grupos:'1',tipo:'media',fam:'t',df:df,alpha:alpha,tail:tail,crit:crit,stat:stat,
-    enun:'La dirección de '+co+' toma como referencia '+ref+' '+u+' para '+m+'. El equipo de analytics '+frase+' y extrae una muestra aleatoria de pedidos para contrastarlo.',
+    enun:'La dirección de '+co+' toma como referencia '+ref+' '+u+' para '+m+'. El equipo de analytics '+frase+' y extrae una muestra aleatoria para contrastarlo.',
     datos:'<b>Datos:</b> n = '+n+' · x̄ = '+fmt(xr,1)+' '+u+' · s = '+fmt(s,1)+' '+u+' (σ poblacional desconocida)<br><b>α = '+fmt(alpha*100,0)+' %</b> · <b>valor crítico t = '+exCritTxt(crit,tail)+'</b>',
     claWhy:'Un único grupo comparado con un valor de referencia ('+ref+' '+u+') y la variable es una media → t de una media (σ desconocida), gl = n − 1 = '+df+'.',
     hyp:exHypOpts('μ','x̄',String(ref),tail),
@@ -1771,6 +1770,13 @@ function exRenderPlot(){
   var sc=EX.sc;
   var pdf=sc.fam==='t'?function(x){return tPDF(x,sc.df);}:normPDF;
   var lines=[];
+  if(!EX.statDone){ /* hasta comprobar el paso 3 no se muestra el observado ni se puede pintar */
+    if(sc.tail==='two'){lines.push({x:-sc.crit,color:'#D64545',dash:'6 4',label:'−'+fmt(sc.crit,2),dy:14,anchor:'end'});lines.push({x:sc.crit,color:'#D64545',dash:'6 4',label:'+'+fmt(sc.crit,2),dy:14});}
+    else{var c0=sc.tail==='right'?sc.crit:-sc.crit;lines.push({x:c0,color:'#D64545',dash:'6 4',label:'crítico '+fmt(c0,2),dy:14});}
+    EX.plot=drawDist($('exPlot'),{h:250,dom:[-4,4],curves:[{pdf:pdf,color:'#156082',w:2.5}],lines:lines});
+    EX.segs=[];EX.zone=[];EX.pv=[];EX.zoneFills=[];EX.pvFills=[];EX.zLocked=false;
+    $('exZInstr').textContent='Comprueba primero el estadístico del paso 3: después aparecerá aquí y podrás pintar las zonas.';
+    return;}
   if(sc.tail==='two'){
     lines.push({x:-sc.crit,color:'#D64545',dash:'6 4',label:'−'+fmt(sc.crit,2),dy:14,anchor:'end'});
     lines.push({x:sc.crit,color:'#D64545',dash:'6 4',label:'+'+fmt(sc.crit,2),dy:14});
@@ -1817,6 +1823,7 @@ function exToggle(i){
 }
 function exSetBrush(v){
   EX.brush=v;
+  if(!EX.statDone){$('exBrush').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.val===v);});return;}
   $('exBrush').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.val===v);});
   var t=v==='rej'?'ZONA DE RECHAZO (rojo)':(v==='acc'?'ZONA DE NO RECHAZO (verde)':'P-VALOR (azul rayado)');
   if(!EX.zLocked)$('exZInstr').textContent='Pincel activo: '+t+' · haz clic en los tramos del dibujo para marcarlos o desmarcarlos. Cuando tengas las tres zonas, pulsa Comprobar.';
@@ -1834,6 +1841,7 @@ function exPaint(arr,fill){
 }
 function exS4Check(){
   if(EX.zLocked)return;
+  if(!EX.statDone){$('exS4Fb').innerHTML='<span class="ko">Primero comprueba el estadístico del paso 3.</span>';return;}
   var uR=[],uA=[],uP=[];
   EX.segs.forEach(function(s,i){
     if(EX.zone[i]==='rej')uR.push(i);
@@ -1889,7 +1897,7 @@ function exNewEx(){
   $('exTipo').querySelectorAll('button').forEach(function(b){b.classList.remove('on');});
   $('exS1Fb').innerHTML='';$('exS2Fb').innerHTML='';$('exS3Fb').innerHTML='';$('exS4Fb').innerHTML='';$('exS5Fb').innerHTML='';
   $('exStatIn').value='';
-  $('exFormula').textContent=EX.sc.formula;
+  $('exFormula').textContent=EX.sc.formula;$('exS4Fb').innerHTML='';
   $('exEndBar').hidden=true;
   exRenderHyp();
 exRenderPlot();
@@ -2091,7 +2099,7 @@ function initCV(){
 }
 /* ==================== init ==================== */
 function init(){
-  initTabs();initMini();initLab();initGame();/*initE2();*/initSim();initCV();initEx();
+  initTabs();initMini();initLab();initGame();initE2();initSim();initCV();initEx();
   treeRender();
   buildGame('finalGame',FINALITEMS,[],1);
   initTestGen();
@@ -2109,5 +2117,3 @@ if(typeof document!=='undefined'){
 
 
 </body>
-</html>
-
